@@ -55,7 +55,7 @@ tier2 = df[df["city_tier"] == "Tier-2"].copy()
 criteria = ["growth_pct", "literacy_pct", "internet_users_pct"]
 
 for col in criteria:
-    tier2["z_" + col.replace("_pct", "")] = (
+    tier2[col.replace("_pct", "").replace("internet_users", "internet")] = 
         (tier2[col] - tier2[col].mean()) / tier2[col].std()
     )
 
